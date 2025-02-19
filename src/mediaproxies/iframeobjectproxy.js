@@ -275,10 +275,10 @@ hbbtv.objects.createIFrameObjectProxy = function() {
     return iframeObjectProxy;
 };
 
-hbbtv.objects.setDRMLAURL = function(url) {
-    hbbtv.objects.drmLaUrl  = url;
+hbbtv.objects.setDRMProtectionData = function(url) {
+    hbbtv.objects.drmProtectionData  = url;
 }
 
-hbbtv.objects.getDRMLAURL = function() {
-    return hbbtv.objects?.drmLaUrl;
+hbbtv.objects.getDRMProtectionData = function() {
+    return hbbtv.objects?.drmProtectionData;
 }

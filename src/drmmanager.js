@@ -354,7 +354,11 @@ hbbtv.drmManager = (function() {
                 console.out('exception: ' + JSON.stringify(e));
             }
 
-            hbbtv.objects.setDRMLAURL(laUrl);
+            hbbtv.objects.setDRMProtectionData({
+                "org.w3.clearkey": {
+                    "serverURL": laUrl
+                }
+            });
 
             Promise.resolve().then(() =>
                 p.oipfDrmAgent.dispatchDRMMessageResult.call(

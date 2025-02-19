@@ -32,7 +32,7 @@ hbbtv.objects.MediaElementExtension = (function() {
         'disableRemotePlayback',
         'preservesPitch',
         'srcObject',
-        'drmLAURL'
+        'drmProtectionData'
     ];
     const mediaOwnProperties = Object.getOwnPropertyDescriptors(HTMLMediaElement.prototype);
 
@@ -358,8 +358,8 @@ hbbtv.objects.MediaElementExtension = (function() {
                         p.iframeProxy.updateObserverProperties(MEDIA_PROXY_ID, {
                             [key]: value,
                         });
-                    } else if (key === "drmLAURL") {
-                        p.videoDummy[key] = hbbtv.objects.getDRMLAURL();
+                    } else if (key === "drmProtectionData") {
+                        p.videoDummy[key] = hbbtv.objects.getDRMProtectionData();
                     }
                 },
                 get() {
@@ -648,7 +648,7 @@ hbbtv.objects.MediaElementExtension = (function() {
                     }
                 }
                 initialProps.src = src;
-                initialProps.drmLAURL = hbbtv.objects.getDRMLAURL();
+                initialProps.drmProtectionData = hbbtv.objects.getDRMProtectionData();
 
                 Object.setPrototypeOf(this, prototype);
                 privates.set(this, {
