@@ -656,6 +656,14 @@ hbbtv.objects.DashProxy = (function() {
             this.addEventListener('loadedmetadata', p.onLoadedMetaData, true);
             p.player = orb_dashjs.MediaPlayer().create();
             p.player.registerCustomCapabilitiesFilter(filterCapabilities.bind(this));
+            
+            if (this.drmLAURL) {	    
+                p.player.setProtectionData({
+                    "org.w3.clearkey": {
+                        "serverURL": this.drmLAURL
+                    }
+                });
+            }
             p.player.updateSettings({
                 debug: {
                     //LOG_LEVEL_NONE     0

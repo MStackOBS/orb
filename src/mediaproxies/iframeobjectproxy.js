@@ -274,3 +274,11 @@ hbbtv.objects.createIFrameObjectProxy = function() {
     hbbtv.objects.IFrameObjectProxy.initialise.call(iframeObjectProxy);
     return iframeObjectProxy;
 };
+
+hbbtv.objects.setDRMLAURL = function(url) {
+    hbbtv.objects.drmLaUrl  = url;
+}
+
+hbbtv.objects.getDRMLAURL = function() {
+    return hbbtv.objects?.drmLaUrl;
+}

@@ -341,8 +341,33 @@ hbbtv.drmManager = (function() {
         const p = privates.get(this);
         gMsgIdCounter++;
         const msgId = gMsgIdCounter.toString();
-        console.log('sendDRMMessage msgId=' + msgId + ' type=' + msgType);
+        console.log('sendDRMMessage msgId=' + msgId + ' type=' + msgType + ' DRMSystemID= ' + DRMSystemID);
         let result = null;
+        if (DRMSystemID === 'urn:dvb:casystemid:43522') { // example clearkey
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(msg, "text/xml");    
+            var laUrl = '';
+
+            try {
+                laUrl = doc.querySelector('ClearKeyInitiator>LicenseServerUriOverride>LA_URL').textContent;
+            } catch (e) {
+                console.out('exception: ' + JSON.stringify(e));
+            }
+
+            hbbtv.objects.setDRMLAURL(laUrl);
+
+            Promise.resolve().then(() =>
+                p.oipfDrmAgent.dispatchDRMMessageResult.call(
+                    p.oipfDrmAgent.obj,
+                    Result.STATUS_READY,
+                    null,
+                    Result.MSG_SUCCESSFUL
+                )
+            );
+            
+            return Result.STATUS_READY;
+        }
+
         if (!DrmMimeTypes.includes(msgType)) {
             result = Result.MSG_UNKNOWN_MIME_TYPE;
         } else if (p.drmSystemIdStatusMap.has(DRMSystemID)) {
