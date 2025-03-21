@@ -658,6 +658,7 @@ hbbtv.objects.DashProxy = (function() {
             p.player.registerCustomCapabilitiesFilter(filterCapabilities.bind(this));
             
             if (this.drmProtectionData) {
+                console.log("SETTING PROTECTION DATA " + JSON.stringify(this.drmProtectionData));
                 p.player.setProtectionData(this.drmProtectionData);
             }
             p.player.updateSettings({

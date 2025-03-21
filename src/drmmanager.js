@@ -343,22 +343,43 @@ hbbtv.drmManager = (function() {
         const msgId = gMsgIdCounter.toString();
         console.log('sendDRMMessage msgId=' + msgId + ' type=' + msgType + ' DRMSystemID= ' + DRMSystemID);
         let result = null;
-        if (DRMSystemID === 'urn:dvb:casystemid:43522') { // example clearkey
+        var protData = null;
+
+        if (DRMSystemID === 'urn:dvb:casystemid:43522') { // TODO remove - made up for testing
             const parser = new DOMParser();
-            const doc = parser.parseFromString(msg, "text/xml");    
-            var laUrl = '';
+            const doc = parser.parseFromString(msg, "text/xml");
 
             try {
-                laUrl = doc.querySelector('ClearKeyInitiator>LicenseServerUriOverride>LA_URL').textContent;
+                var laUrl = doc.querySelector('ClearKeyInitiator>LicenseServerUriOverride>LA_URL').textContent;
+                protData = {
+                    "org.w3.clearkey": {
+                        "serverURL": laUrl
+                    }
+                };
             } catch (e) {
                 console.out('exception: ' + JSON.stringify(e));
             }
+        } else if (DRMSystemID === 'urn:dvb:casystemid:19219') { 
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(msg, "text/xml");
 
-            hbbtv.objects.setDRMProtectionData({
-                "org.w3.clearkey": {
-                    "serverURL": laUrl
-                }
-            });
+            try {
+                var laUrl = doc.querySelector('PlayReadyInitiator>LicenseServerUriOverride>LA_URL').textContent;
+                protData = {
+                    "com.microsoft.playready": { 
+                        "serverURL": laUrl,
+                        "priority": 1,
+                        "sessionType": "temporary"
+                    }
+                    ,"com.widevine.alpha": { "priority":99 }
+                };
+            } catch (e) {
+                console.out('exception: ' + JSON.stringify(e));
+            }
+        }
+
+        if (protData) {
+            hbbtv.objects.setDRMProtectionData(protData);
 
             Promise.resolve().then(() =>
                 p.oipfDrmAgent.dispatchDRMMessageResult.call(
